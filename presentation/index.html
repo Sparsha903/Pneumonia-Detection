@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PneumoVision AI — Internship Seminar Presentation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            },
+            teal: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+    /* Animated Gradient Mesh Background */
+    .bg-mesh {
+      background-image: 
+        radial-gradient(at 10% 20%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(20, 184, 166, 0.15) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+    }
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+    }
+    /* Slide Transitions */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: scale(0.98) translateY(10px);
+      transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    /* Pulsing glow */
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+    .animate-glow {
+      animation: pulse-slow 6s infinite ease-in-out;
+    }
+    /* Print stylesheet for exporting PPT to PDF */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        min-height: 100vh;
+        border: none !important;
+      }
+      .glass-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-mesh min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+  <!-- ── TOP GLOBAL HEADER (Institutional Banner) ────────────────────────── -->
+  <header class="no-print h-16 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <img src="assets/mit_logo.png" alt="MIT Mysore Logo" class="h-10 w-10 object-contain rounded-full bg-white p-0.5 shadow-sm">
+      <div class="border-l border-slate-700 pl-3">
+        <h1 class="text-xs font-bold text-white font-heading uppercase tracking-wider">Maharaja Institute of Technology Mysore</h1>
+        <p class="text-[10px] text-teal-400 font-semibold uppercase tracking-wider">Department of Computer Science & Engineering (Artificial Intelligence)</p>
+      </div>
+    </div>
+
+    <!-- Center Slide Indicator -->
+    <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-4 py-1.5 rounded-full text-xs font-bold">
+      <span class="text-slate-400">SLIDE</span>
+      <span id="currentSlideNum" class="text-brand-400 font-extrabold text-sm">1</span>
+      <span class="text-slate-600">/</span>
+      <span id="totalSlidesNum" class="text-slate-400">10</span>
+      <span class="mx-1 h-3 w-px bg-slate-700"></span>
+      <span id="slideTitleHeader" class="text-slate-200 font-medium truncate max-w-[200px] sm:max-w-xs">Title Slide</span>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Speaker Notes Toggle -->
+      <button onclick="toggleSpeakerNotes()" id="speakerNotesBtn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition" title="Toggle Presenter Speech Notes">
+        <i data-lucide="mic" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span class="hidden md:inline">Speech Notes</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button onclick="toggleFullScreen()" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Toggle Fullscreen (F11)">
+        <i data-lucide="maximize" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Print / Export PDF -->
+      <button onclick="window.print()" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Print to PDF / Handout">
+        <i data-lucide="printer" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MAIN SLIDES VIEWPORT ────────────────────────────────────────────── -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8 max-w-7xl mx-auto w-full relative">
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 1: TITLE SLIDE                                                -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide active flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Title Slide">
+      <!-- Top Logos & College Header -->
+      <div class="flex items-center justify-between border-b border-slate-800/80 pb-6">
+        <div class="flex items-center gap-4">
+          <img src="assets/mit_logo.png" alt="MIT Mysore Logo" class="h-16 w-16 object-contain rounded-full bg-white p-1 shadow-md">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white font-heading tracking-wide uppercase">Maharaja Institute of Technology Mysore</h2>
+            <p class="text-xs text-slate-400 font-medium">Belawadi, Naguvanahalli Post, Srirangapatna Taluk, Mandya - 571477</p>
+            <p class="text-xs font-bold text-teal-400 uppercase tracking-widest mt-0.5">Department of Computer Science and Engineering (Artificial Intelligence)</p>
+          </div>
+        </div>
+        <img src="assets/cse_ai_logo.png" alt="CSE AI Logo" class="h-16 w-16 object-contain rounded-full bg-slate-900 border border-slate-700 p-1 shadow-md hidden sm:block">
+      </div>
+
+      <!-- Main Project Title Hero -->
+      <div class="my-auto py-6 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-500/10 border border-brand-500/30 text-brand-300">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-400"></i>
+          <span>8th Semester Internship Seminar · Data Science & Healthcare AI</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight leading-tight">
+          Pneumo<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-indigo-400">Vision AI</span> 🫁
+        </h1>
+        <p class="text-base sm:text-xl text-slate-300 font-medium max-w-3xl leading-relaxed">
+          AI-Powered Pneumonia Detection & Clinical Decision Support System with Explainable Grad-CAM Localization
+        </p>
+      </div>
+
+      <!-- Presenter & Guide Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+        <!-- Student Details -->
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-teal-400">Presented By</p>
+          <p class="text-sm font-black text-white mt-1">Sparsha Parshwanath</p>
+          <p class="text-xs font-mono text-slate-400 mt-0.5 font-semibold">USN: 4MH23CA053</p>
+          <p class="text-[11px] text-slate-400 mt-1">Dept. of CSE (AI), MIT Mysore</p>
+        </div>
+
+        <!-- Internal Guide -->
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-brand-400">Internal Guide</p>
+          <p class="text-sm font-black text-white mt-1">Dr. Hemanth.S.R.</p>
+          <p class="text-xs text-slate-300 mt-0.5">Associate Professor</p>
+          <p class="text-[11px] text-slate-400 mt-1">Dept. of CSE (AI), MIT Mysore</p>
+        </div>
+
+        <!-- Organization & Duration -->
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Host Organization & Duration</p>
+          <p class="text-sm font-black text-white mt-1">MedData AI Labs</p>
+          <p class="text-xs text-slate-300 mt-0.5">Industry Guide: Er. Rajesh Kumar</p>
+          <p class="text-[11px] font-mono text-slate-400 mt-1">Duration: Oct 2026 – Nov 2026 (6 Weeks)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 2: ORGANIZATION PROFILE                                       -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Organization Profile">
+      <!-- Section Header -->
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Internship Foundation</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Organization Profile</h2>
+        </div>
+        <div class="p-2.5 bg-teal-500/10 border border-teal-500/20 rounded-xl text-teal-400">
+          <i data-lucide="building-2" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Main Content Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto py-4">
+        <!-- Company Overview -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">MedData AI Innovations Labs</h3>
+              <p class="text-xs text-slate-400">Bengaluru & Mysore Tech Hub, Karnataka</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            A pioneering healthcare analytics and diagnostic technology firm dedicated to bridging modern Data Science, Computer Vision, and Electronic Health Record (EHR) workflows for hospital networks.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 bg-slate-800 text-teal-300 rounded-md text-xs font-medium">Healthcare Data Science</span>
+            <span class="px-2.5 py-1 bg-slate-800 text-blue-300 rounded-md text-xs font-medium">Medical Computer Vision</span>
+            <span class="px-2.5 py-1 bg-slate-800 text-indigo-300 rounded-md text-xs font-medium">Clinical Decision Systems</span>
+          </div>
+        </div>
+
+        <!-- Major Products & Services -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-purple-500/20 text-purple-400 rounded-lg">
+              <i data-lucide="boxes" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white">Major Products & Solutions</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Diagnostic Radiography AI:</strong> Automated pulmonary analysis and anomaly detection engines.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Clinical Decision Support Systems (CDSS):</strong> Real-time diagnostic guidance and triage recommendation tools.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Healthcare Data Pipelines:</strong> Secure async patient archival, analytics dashboards, and ReportLab PDF suites.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Technology Stack Used -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-amber-500/20 text-amber-400 rounded-lg">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-white">Technologies Utilized</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Python 3.10+, TensorFlow 2.17, VGG16 Neural Networks, OpenCV, ReportLab PDF, Async Motor MongoDB, FastAPI, React 19, Vite, and Tailwind CSS.
+          </p>
+        </div>
+
+        <!-- Team & Department -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-rose-500/20 text-rose-400 rounded-lg">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-white">Internship Team & Department</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <strong>Deep Learning & Medical Imaging Division:</strong> Collaborated alongside AI research engineers, data scientists, and clinical advisors to design commercial-ready diagnostic decision tools.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        MIT Mysore · Dept. of CSE (AI) · Internship Seminar 2026
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 3: INTERNSHIP OVERVIEW                                        -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Internship Overview">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Role & Domain</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Internship Overview</h2>
+        </div>
+        <div class="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-400">
+          <i data-lucide="briefcase" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-auto py-2">
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Duration</p>
+          <p class="text-lg font-black text-white mt-1">6 Weeks</p>
+          <p class="text-[10px] text-teal-400 font-mono">Oct 2026 – Nov 2026</p>
+        </div>
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Work Mode</p>
+          <p class="text-lg font-black text-white mt-1">Hybrid Mode</p>
+          <p class="text-[10px] text-blue-400 font-mono">Lab + Remote Dev</p>
+        </div>
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Assigned Domain</p>
+          <p class="text-lg font-black text-white mt-1">Data Science</p>
+          <p class="text-[10px] text-purple-400 font-mono">Medical Deep Learning</p>
+        </div>
+        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Assigned Role</p>
+          <p class="text-lg font-black text-white mt-1">AI / DS Intern</p>
+          <p class="text-[10px] text-amber-400 font-mono">Full-Stack AI Solutions</p>
+        </div>
+      </div>
+
+      <!-- Responsibilities & Work Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 py-2">
+        <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 space-y-3">
+          <h3 class="font-bold text-sm text-teal-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-4 h-4"></i> Primary Responsibilities
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0"></span>
+              <span>Conducted data curation, ImageNet normalization, and preprocessing on chest X-ray image datasets.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0"></span>
+              <span>Engineered transfer learning pipelines using fine-tuned VGG16 architecture with custom classification top-layers.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0"></span>
+              <span>Implemented Explainable AI (XAI) using Grad-CAM with TensorFlow <code>GradientTape</code> on layer <code>block5_conv3</code>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 space-y-3">
+          <h3 class="font-bold text-sm text-blue-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i> Brief Description of Assigned Work
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tasked with designing and building <strong>PneumoVision AI</strong> — an enterprise-grade clinical decision support web application that eliminates "black box" deep learning skepticism by generating visual heatmaps and downloadable hospital PDF reports for attending physicians in under 2 seconds.
+          </p>
+          <div class="p-3 bg-brand-950/50 rounded-xl border border-brand-800/40 text-[11px] text-brand-300">
+            💡 <strong>Key Highlight:</strong> Bridges high-accuracy machine learning predictions with clinical interpretability and hospital database auditing.
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        Presenter: Sparsha Parshwanath (4MH23CA053) · Guide: Dr. Hemanth.S.R.
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 4: INTERNSHIP OBJECTIVES                                      -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Internship Objectives">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Goals & Targets</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Internship Objectives</h2>
+        </div>
+        <div class="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
+          <i data-lucide="target" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- 5 Clean Objective Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-4">
+        <!-- Objective 1 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 glass-card-hover space-y-2">
+          <div class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 font-black flex items-center justify-center text-sm font-heading">
+            01
+          </div>
+          <h3 class="font-bold text-sm text-white">Understand Industry Practices</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Gain in-depth understanding of healthcare IT compliance, clinical radiology decision workflows, and patient data privacy standards (HIPAA/audit logging).
+          </p>
+        </div>
+
+        <!-- Objective 2 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 glass-card-hover space-y-2">
+          <div class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 font-black flex items-center justify-center text-sm font-heading">
+            02
+          </div>
+          <h3 class="font-bold text-sm text-white">Hands-on Deep Learning</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Acquire practical experience with modern transfer learning pipelines, CNN feature extractors (VGG16), OpenCV colormapping, and TensorFlow model lifecycle management.
+          </p>
+        </div>
+
+        <!-- Objective 3 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 glass-card-hover space-y-2">
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 font-black flex items-center justify-center text-sm font-heading">
+            03
+          </div>
+          <h3 class="font-bold text-sm text-white">Apply Theory to Clinical Radiology</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Translate theoretical data science principles into solving high-stakes pneumonia identification and pulmonary opacity detection on frontal chest radiographs.
+          </p>
+        </div>
+
+        <!-- Objective 4 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 glass-card-hover space-y-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 font-black flex items-center justify-center text-sm font-heading">
+            04
+          </div>
+          <h3 class="font-bold text-sm text-white">Develop Explainable AI (XAI)</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Tackle the "black-box" dilemma in medical machine learning by creating Gradient-weighted Class Activation Maps (Grad-CAM) to establish physician interpretability.
+          </p>
+        </div>
+
+        <!-- Objective 5 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 glass-card-hover space-y-2 sm:col-span-2 lg:col-span-2">
+          <div class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 font-black flex items-center justify-center text-sm font-heading">
+            05
+          </div>
+          <h3 class="font-bold text-sm text-white">Build & Deploy Full-Stack Production System</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Synthesize an end-to-end commercial software suite comprising an async FastAPI backend, MongoDB Atlas connection pooling, sequential patient numbering, automated ReportLab PDF reports, and a responsive React client.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        Internship Review Seminar · Department of CSE (Artificial Intelligence)
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 5: SYSTEM ARCHITECTURE & DATA PIPELINE                         -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="System Architecture">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Data Science Workflow</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">System Architecture & Pipeline</h2>
+        </div>
+        <div class="p-2.5 bg-brand-500/10 border border-brand-500/20 rounded-xl text-brand-400">
+          <i data-lucide="git-branch" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Architecture Flow Diagram -->
+      <div class="my-auto py-3 space-y-4">
+        <!-- Flow Steps Horizontal Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 relative">
+          <!-- Step 1 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+            <div class="w-7 h-7 mx-auto rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs font-bold">1</div>
+            <h4 class="font-bold text-xs text-white">Image Ingestion</h4>
+            <p class="text-[11px] text-slate-400">Chest X-Ray upload (JPEG/PNG). Sanitization & magic byte verification.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+            <div class="w-7 h-7 mx-auto rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs font-bold">2</div>
+            <h4 class="font-bold text-xs text-white">Preprocessing</h4>
+            <p class="text-[11px] text-slate-400">Lanczos 224×224 resize, ImageNet mean subtraction & RGB→BGR mapping.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+            <div class="w-7 h-7 mx-auto rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-bold">3</div>
+            <h4 class="font-bold text-xs text-white">VGG16 Inference</h4>
+            <p class="text-[11px] text-slate-400">Singleton model in-memory evaluation. Sigmoid output → Pneumonia vs Normal.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+            <div class="w-7 h-7 mx-auto rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold">4</div>
+            <h4 class="font-bold text-xs text-white">Grad-CAM XAI</h4>
+            <p class="text-[11px] text-slate-400"><code>GradientTape</code> on <code>block5_conv3</code>. OpenCV Jet heatmap blending.</p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center space-y-2">
+            <div class="w-7 h-7 mx-auto rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-xs font-bold">5</div>
+            <h4 class="font-bold text-xs text-white">Clinical Delivery</h4>
+            <p class="text-[11px] text-slate-400">Low/Med/High severity triage + ReportLab automated hospital PDF.</p>
+          </div>
+        </div>
+
+        <!-- Architecture Breakdown Badges -->
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="space-y-1">
+            <span class="font-bold text-brand-400 uppercase tracking-wider block">Deep Learning Engine</span>
+            <p class="text-slate-300">Fine-tuned VGG16 (14.7M params), Transfer learning from ImageNet, zero runtime graph re-compilation.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-bold text-teal-400 uppercase tracking-wider block">Backend & Database</span>
+            <p class="text-slate-300">FastAPI async routing, Motor MongoDB connection pooling, RateLimit & SecurityHeaders middlewares.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-bold text-indigo-400 uppercase tracking-wider block">Clinical Frontend</span>
+            <p class="text-slate-300">React.js, Tailwind CSS, Lucide Icons, Chart.js analytics dashboard, and role-based access control.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        PneumoVision AI · Architectural Design & Pipeline
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 6: PROJECT IMPLEMENTATION / MODULES                           -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Project Implementation">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Modules & Functional Components</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Project Implementation</h2>
+        </div>
+        <div class="p-2.5 bg-teal-500/10 border border-teal-500/20 rounded-xl text-teal-400">
+          <i data-lucide="code" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Implementation Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-3">
+        <!-- Module 1 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-blue-400">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">Singleton Model Loader</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Loads <code>pneumovision_vgg16_final.keras</code> once on startup into GPU/RAM. Eliminates multi-second inference latency, delivering instant predictions (&lt; 0.1s).
+          </p>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-teal-400">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">Grad-CAM Heatmap Localization</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Computes gradients of the target class with respect to layer <code>block5_conv3</code> via <code>tf.GradientTape</code>, producing color heatmaps over lung consolidation zones.
+          </p>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-amber-400">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">Severity & Pulmonologist Advice</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Maps confidence scores into Low (&lt;70%), Medium (70-90%), or High (&gt;90%) risk tiers and pairs them with actionable pulmonologist clinical guidance.
+          </p>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-purple-400">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">ReportLab PDF Engine</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Generates certified, hospital-grade A4 PDF diagnostic reports with patient demographics, prediction banner, Grad-CAM images, physician notes, and legal disclaimers.
+          </p>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-rose-400">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">Patient Management & CRUD</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Atomic auto-incrementing patient identifiers (<code>PAT0001</code>), longitudinal scan timeline, case search, and physician assignment stored in MongoDB Atlas.
+          </p>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-emerald-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">Security & Audit Logging</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Role-Based Access Control (Physician vs Admin), bcrypt hashing, sliding-window rate limiting, anti-XSS sanitization, and tamper-resistant MongoDB audit trails.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        MIT Mysore · Dept. of CSE (AI) · Slide 6 of 10
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 7: LIVE DEMONSTRATION & SCREENSHOTS                           -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Application Screenshots">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Application Showcase</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Live Demonstration & Visual Diagnostics</h2>
+        </div>
+        <div class="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-400">
+          <i data-lucide="monitor" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Real Visual Comparison & Results Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto py-2">
+        <!-- Visual Comparison: Raw X-ray vs Grad-CAM -->
+        <div class="lg:col-span-7 bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-3">
+          <h3 class="text-xs font-bold text-teal-400 uppercase tracking-wider flex items-center justify-between">
+            <span>Input vs. Explainable Output (Grad-CAM)</span>
+            <span class="text-[10px] text-slate-400 font-mono">Inference Time: 0.07s</span>
+          </h3>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Raw X-Ray -->
+            <div class="space-y-1.5 text-center">
+              <div class="h-48 w-full bg-black rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center">
+                <img src="assets/chest_xray.jpeg" alt="Input Chest X-Ray" class="h-full w-full object-cover">
+              </div>
+              <p class="text-xs font-semibold text-slate-300">Raw Frontal Chest Radiograph</p>
+              <p class="text-[10px] text-slate-500">224×224 normalized RGB input</p>
+            </div>
+
+            <!-- Grad-CAM Overlay -->
+            <div class="space-y-1.5 text-center">
+              <div class="h-48 w-full bg-black rounded-xl overflow-hidden border border-brand-500/50 flex items-center justify-center shadow-lg shadow-brand-500/10">
+                <img src="assets/gradcam_heatmap.png" alt="Grad-CAM Heatmap" class="h-full w-full object-cover">
+              </div>
+              <p class="text-xs font-semibold text-teal-400">Grad-CAM Jet Heatmap Overlay</p>
+              <p class="text-[10px] text-slate-500">Activations on layer: block5_conv3</p>
+            </div>
+          </div>
+
+          <div class="p-2.5 bg-slate-950/60 rounded-xl border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-teal-400 shrink-0"></i>
+            <span>Red/Yellow regions highlight pathological lung consolidation areas detected by the neural network.</span>
+          </div>
+        </div>
+
+        <!-- UI Cards & Output Results -->
+        <div class="lg:col-span-5 space-y-3">
+          <!-- Prediction Result Banner -->
+          <div class="bg-gradient-to-br from-rose-950/40 via-slate-900 to-slate-900 p-4 rounded-2xl border border-rose-800/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">Detected Finding</span>
+              <span class="text-xs font-mono text-slate-400">ID: PAT0002</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-1">
+              <h4 class="text-2xl font-black text-rose-400 font-heading">PNEUMONIA</h4>
+              <span class="text-lg font-bold text-white">93.6% <span class="text-xs text-slate-400 font-normal">Confidence</span></span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-amber-300 font-medium">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>Severity Level: High (Immediate Pulmonologist Consult)</span>
+            </div>
+          </div>
+
+          <!-- Feature Cards -->
+          <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+            <div class="font-bold text-white flex items-center gap-2">
+              <i data-lucide="file-check" class="w-4 h-4 text-brand-400"></i>
+              <span>Automated Hospital PDF Report</span>
+            </div>
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+              Instantly downloads an official, multi-page diagnostic document with patient demographics, prediction cards, heatmap, and doctor signature block.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+            <div class="font-bold text-white flex items-center gap-2">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-purple-400"></i>
+              <span>Operational Analytics Dashboard</span>
+            </div>
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+              Real-time Chart.js tracking weekly case volume, positive vs. normal case breakdown, and average confidence levels.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        Presenter: Sparsha Parshwanath · USN: 4MH23CA053
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 8: MODEL EVALUATION & BENCHMARK                               -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Evaluation Benchmark">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Empirical Validation</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Model Evaluation Benchmark</h2>
+        </div>
+        <div class="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-400">
+          <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Benchmark Metrics Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 my-auto py-2 text-center">
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 glass-card-hover">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Accuracy</p>
+          <p class="text-2xl font-black text-emerald-400 mt-1 font-heading">90.38%</p>
+          <p class="text-[10px] text-slate-500 mt-1">Overall correctness</p>
+        </div>
+
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 glass-card-hover">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Precision</p>
+          <p class="text-2xl font-black text-blue-400 mt-1 font-heading">91.25%</p>
+          <p class="text-[10px] text-slate-500 mt-1">Low false alarms</p>
+        </div>
+
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 glass-card-hover shadow-lg shadow-emerald-500/10">
+          <p class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Sensitivity (Recall)</p>
+          <p class="text-2xl font-black text-teal-300 mt-1 font-heading">93.59%</p>
+          <p class="text-[10px] text-emerald-400 mt-1 font-bold">★ Clinical Priority</p>
+        </div>
+
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 glass-card-hover">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">F1-Score</p>
+          <p class="text-2xl font-black text-amber-400 mt-1 font-heading">92.41%</p>
+          <p class="text-[10px] text-slate-500 mt-1">Harmonic balance</p>
+        </div>
+
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 glass-card-hover">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Specificity</p>
+          <p class="text-2xl font-black text-indigo-400 mt-1 font-heading">85.04%</p>
+          <p class="text-[10px] text-slate-500 mt-1">True negative rate</p>
+        </div>
+
+        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 glass-card-hover">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ROC-AUC</p>
+          <p class="text-2xl font-black text-rose-400 mt-1 font-heading">95.95%</p>
+          <p class="text-[10px] text-slate-500 mt-1">Discriminative power</p>
+        </div>
+      </div>
+
+      <!-- Clinical Insights Callout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 space-y-2">
+          <h4 class="text-xs font-bold text-teal-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> Why 93.59% Sensitivity Matters Most
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            In healthcare screening, a <strong>False Negative</strong> (failing to diagnose a critically ill pneumonia patient) can be life-threatening. The fine-tuned VGG16 model prioritizes high recall/sensitivity to ensure active infections are safely caught.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 space-y-2">
+          <h4 class="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4"></i> Superior 95.95% ROC-AUC Score
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            An Area Under the ROC Curve of <strong>0.9595</strong> confirms exceptional discriminative capacity across various operating classification thresholds, outperforming vanilla CNN baselines across diverse test cohorts.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        Validated on Official Clinical Test Set (evaluation_metrics.csv)
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 9: SKILLS ACQUIRED & LEARNING OUTCOMES                        -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Skills Acquired">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Professional Growth</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Skills Acquired & Learning Outcomes</h2>
+        </div>
+        <div class="p-2.5 bg-purple-500/10 border border-purple-500/20 rounded-xl text-purple-400">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto py-2">
+        <!-- Technical Skills -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2 text-teal-400">
+            <i data-lucide="terminal" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">1. Technical & Engineering Skills</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li>• <strong>Deep Learning:</strong> TensorFlow 2.17, VGG16 Transfer Learning, GradientTape Grad-CAM.</li>
+            <li>• <strong>Backend & APIs:</strong> FastAPI asynchronous routers, Pydantic validation, ReportLab PDF.</li>
+            <li>• <strong>Databases & Full-Stack:</strong> Motor async MongoDB, React 19, Tailwind CSS, Vite bundling.</li>
+            <li>• <strong>Security:</strong> JWT tokens, bcrypt hashing, rate limiting, anti-XSS sanitization.</li>
+          </ul>
+        </div>
+
+        <!-- Problem Solving Skills -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2 text-blue-400">
+            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">2. Problem-Solving & Analytical Thinking</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li>• Resolved TensorFlow/Keras 3 legacy H5 serialization compatibility on Python 3.12.</li>
+            <li>• Addressed medical AI skepticism by integrating visual attribution heatmaps.</li>
+            <li>• Optimized sub-100ms model caching through singleton in-memory architectures.</li>
+            <li>• Managed MongoDB ObjectId BSON serializations for seamless data retrieval.</li>
+          </ul>
+        </div>
+
+        <!-- Professional & Communication Skills -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2 text-indigo-400">
+            <i data-lucide="messages-square" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">3. Professional & Communication Skills</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li>• Translated clinical healthcare requirements into modular software design.</li>
+            <li>• Drafted comprehensive API specifications and technical documentation.</li>
+            <li>• Practiced cross-functional communication between engineering and medical domains.</li>
+          </ul>
+        </div>
+
+        <!-- Project Management & Industry Exposure -->
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2 text-amber-400">
+            <i data-lucide="kanban" class="w-5 h-5"></i>
+            <h3 class="font-bold text-sm text-white">4. Project Management & Industry Exposure</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li>• Followed structured Agile sprint cycles, Git version control, and milestone reviews.</li>
+            <li>• Experienced end-to-end commercial software lifecycle from concept to production.</li>
+            <li>• Gained appreciation for healthcare software compliance, auditability, and safety.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center border-t border-slate-800/80 pt-3">
+        Presenter: Sparsha Parshwanath (4MH23CA053) · Guide: Dr. Hemanth.S.R.
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 10: CONCLUSION & FUTURE SCOPE                                 -->
+    <!-- ═════════════════════════════════════════════════════════════════════ -->
+    <section class="slide flex-col justify-between w-full h-full min-h-[600px] glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-title="Conclusion & Future Scope">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest font-heading">Summary & Roadmap</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white font-heading mt-1">Conclusion & Future Scope</h2>
+        </div>
+        <div class="p-2.5 bg-brand-500/10 border border-brand-500/20 rounded-xl text-brand-400">
+          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <!-- Conclusion & Roadmap Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto py-3">
+        <!-- Conclusion Summary -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl">
+              <i data-lucide="check-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-base text-white">Project Conclusion</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Successfully delivered <strong>PneumoVision AI</strong>, an end-to-end, commercial-grade decision support platform that combines fine-tuned VGG16 deep learning (<strong>90.38% accuracy</strong>, <strong>93.59% sensitivity</strong>) with visual Grad-CAM explainability, longitudinal patient records, and automated hospital PDF generation.
+          </p>
+          <div class="p-3 bg-emerald-950/40 border border-emerald-800/40 rounded-xl text-xs text-emerald-300">
+            ✅ Met all internship learning outcomes, industrial deliverables, and academic objectives.
+          </div>
+        </div>
+
+        <!-- Future Scope Roadmap -->
+        <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-blue-500/20 text-blue-400 rounded-xl">
+              <i data-lucide="rocket" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-base text-white">Future Enhancements</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Multi-Class Pulmonary Detection:</strong> Expand from binary classification to detect COVID-19, Tuberculosis, and Pleural Effusion.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Hospital PACS / DICOM Integration:</strong> Directly ingest native DICOM radiograph files from clinical scanners.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-teal-400 mt-0.5 shrink-0"></i>
+              <span><strong>Edge Acceleration:</strong> TensorRT / ONNX quantizations for embedded bedside screening tablets in rural clinics.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Acknowledgement & Thank You Footer -->
+      <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
+        <div>
+          <h4 class="font-bold text-white text-sm font-heading">Thank You! Questions & Discussion</h4>
+          <p class="text-xs text-slate-400">Sincere gratitude to Dr. Hemanth.S.R., Dept. of CSE (AI), and the MIT Mysore Review Committee.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold font-mono">
+            Sparsha Parshwanath · 4MH23CA053
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── BOTTOM NAVIGATION & SPEAKER PANEL ──────────────────────────────── -->
+  <footer class="no-print h-20 border-t border-slate-800/80 bg-slate-950/90 backdrop-blur-md px-6 flex items-center justify-between sticky bottom-0 z-40">
+    <!-- Slide Thumbnails / Indicators -->
+    <div class="flex items-center gap-1.5 overflow-x-auto py-2 max-w-md hidden sm:flex" id="slideDots">
+      <!-- Dots injected dynamically -->
+    </div>
+
+    <!-- Center Navigation Buttons -->
+    <div class="flex items-center gap-3 mx-auto sm:mx-0">
+      <button onclick="prevSlide()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold transition">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <button onclick="nextSlide()" class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30 text-xs font-bold transition">
+        <span>Next</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Keyboard Hint & Clock -->
+    <div class="hidden lg:flex items-center gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-1.5">
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-400">←</kbd>
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-400">→</kbd>
+        <span>or Space to navigate</span>
+      </div>
+      <div class="h-4 w-px bg-slate-800"></div>
+      <div id="presentationTimer" class="font-mono text-teal-400 font-bold">00:00</div>
+    </div>
+  </footer>
+
+  <!-- ── SPEAKER NOTES MODAL / DRAWER ───────────────────────────────────── -->
+  <div id="speakerNotesDrawer" class="no-print hidden fixed bottom-20 right-6 w-96 max-w-[90vw] glass-card rounded-2xl p-5 border border-amber-500/30 z-50 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="mic" class="w-4 h-4 text-amber-400"></i>
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider">Presenter Script (What to Say)</h4>
+      </div>
+      <button onclick="toggleSpeakerNotes()" class="text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="speakerNotesText" class="text-xs text-slate-300 leading-relaxed space-y-2 max-h-60 overflow-y-auto pr-2">
+      <!-- Dynamic speech notes updated per slide -->
+    </div>
+  </div>
+
+  <!-- ── JAVASCRIPT SLIDE CONTROLLER & SPEECH SCRIPT ────────────────────── -->
+  <script>
+    // Presenter Speech Notes aligned strictly with each slide
+    const slideNotes = [
+      `<strong>SLIDE 1 — TITLE & INTRODUCTION:</strong><br>
+      "Respected HOD, Seminar Coordinator, my internal guide Dr. Hemanth S.R., and honorable review committee members. Good morning. My name is <strong>Sparsha Parshwanath</strong>, USN <strong>4MH23CA053</strong>, from the Department of Computer Science and Engineering (Artificial Intelligence) at Maharaja Institute of Technology Mysore. Today, I am proud to present my 8th-semester internship project: <strong>PneumoVision AI — An AI-Powered Pneumonia Detection and Clinical Decision Support System with Explainable Grad-CAM Localization</strong>."`,
+
+      `<strong>SLIDE 2 — ORGANIZATION PROFILE:</strong><br>
+      "I completed my internship with <strong>MedData AI Innovations Labs</strong>. The organization specializes in medical computer vision, healthcare data science, and hospital decision support pipelines. During my tenure in the <strong>Deep Learning and Medical Imaging Division</strong>, I worked with production technologies including TensorFlow 2.17, FastAPI, Async MongoDB, and modern React interfaces to develop clinical radiology solutions."`,
+
+      `<strong>SLIDE 3 — INTERNSHIP OVERVIEW:</strong><br>
+      "This 6-week internship was conducted in a hybrid structure under the guidance of Er. Rajesh Kumar and my internal guide Dr. Hemanth S.R. My core role as an AI/Data Science Intern centered on chest radiography curation, fine-tuning deep convolutional neural networks, addressing black-box model skepticism through Grad-CAM visual heatmaps, and building an automated clinical reporting pipeline."`,
+
+      `<strong>SLIDE 4 — INTERNSHIP OBJECTIVES:</strong><br>
+      "The primary objectives of this internship were: First, to understand real-world healthcare IT workflows and data privacy; Second, to gain hands-on experience in fine-tuning VGG16 networks; Third, to apply theoretical data science concepts directly to frontal chest X-rays; Fourth, to engineer Explainable AI (XAI) using Grad-CAM so physicians can verify model attention; and Fifth, to deliver a complete commercial-ready application with automated PDF reporting."`,
+
+      `<strong>SLIDE 5 — SYSTEM ARCHITECTURE & DATA SCIENCE PIPELINE:</strong><br>
+      "This slide presents the architectural data flow: When an X-ray is uploaded, it passes through security validation and Lanczos 224x224 RGB-to-BGR ImageNet normalization. It is then fed into our in-memory singleton VGG16 model. Simultaneously, TensorFlow GradientTape tracks layer block5_conv3 to compute class activation maps. The output generates both instant probability scores and visual heatmap overlays, with complete audit logging in MongoDB Atlas."`,
+
+      `<strong>SLIDE 6 — PROJECT IMPLEMENTATION & CORE MODULES:</strong><br>
+      "Our system consists of six critical modules: A singleton inference engine delivering sub-0.10 second latency; automated Grad-CAM heatmaps; a clinical risk tiering engine classifying confidence into Low, Medium, and High severity; an automated ReportLab hospital PDF generator; full CRUD patient longitudinal tracking with PAT0001 IDs; and robust JWT role-based security with anti-XSS sanitization."`,
+
+      `<strong>SLIDE 7 — APPLICATION SHOWCASE & GRAD-CAM DEMONSTRATION:</strong><br>
+      "Here on the screen is a real demonstration from our platform. On the left, you see the raw input chest radiograph. On the right is the generated Grad-CAM heatmap. Notice how the bright red and yellow activations precisely pinpoint the opacity consolidation zones in the lung fields. This empowers attending physicians to immediately validate whether the AI's 93.6% confidence is focused on legitimate pathology."`,
+
+      `<strong>SLIDE 8 — MODEL EVALUATION BENCHMARK:</strong><br>
+      "Validated on our clinical evaluation test set, PneumoVision AI achieved <strong>90.38% overall accuracy</strong> and an outstanding <strong>ROC-AUC of 95.95%</strong>. Most critically in medical screening, our model attained a <strong>Sensitivity (Recall) of 93.59%</strong>. In healthcare, false negatives are far more dangerous than false positives — ensuring infected patients are accurately flagged is paramount."`,
+
+      `<strong>SLIDE 9 — SKILLS ACQUIRED & LEARNING OUTCOMES:</strong><br>
+      "Through this internship, I developed strong technical proficiencies in TensorFlow, Transfer Learning, OpenCV, FastAPI, and async databases. I enhanced my analytical problem-solving by resolving model serialization challenges on Python 3.12 and designing sub-second caching. Furthermore, I developed vital communication skills by translating radiological diagnostic needs into reliable software engineering."`,
+
+      `<strong>SLIDE 10 — CONCLUSION & FUTURE ROADMAP:</strong><br>
+      "In conclusion, PneumoVision AI fulfills all technical and academic objectives by uniting high-accuracy deep learning with clinical transparency. For future work, we plan to extend the model to multi-class pulmonary classification (COVID-19 and Tuberculosis), integrate directly with hospital PACS/DICOM networks, and optimize inference on edge devices for rural clinics. Thank you for your time. I now welcome any questions from the review committee."`
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    function initPresentation() {
+      document.getElementById('totalSlidesNum').textContent = totalSlides;
+      renderDots();
+      updateSlideView();
+      startTimer();
+      lucide.createIcons();
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        } else if (e.key === 'Home') {
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          goToSlide(totalSlides - 1);
+        } else if (e.key === 'F11') {
+          e.preventDefault();
+          toggleFullScreen();
+        }
+      });
+    }
+
+    function renderDots() {
+      const container = document.getElementById('slideDots');
+      container.innerHTML = '';
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-7 h-7 rounded-lg text-xs font-bold font-mono transition-all duration-200 flex items-center justify-center ${
+          index === currentSlide 
+            ? 'bg-brand-600 text-white shadow-md shadow-brand-500/30' 
+            : 'bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800'
+        }`;
+        dot.textContent = index + 1;
+        dot.onclick = () => goToSlide(index);
+        container.appendChild(dot);
+      });
+    }
+
+    function updateSlideView() {
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      const activeSlide = slides[currentSlide];
+      const title = activeSlide.getAttribute('data-title') || `Slide ${currentSlide + 1}`;
+      document.getElementById('currentSlideNum').textContent = currentSlide + 1;
+      document.getElementById('slideTitleHeader').textContent = title;
+      document.getElementById('speakerNotesText').innerHTML = slideNotes[currentSlide] || 'No notes available.';
+
+      renderDots();
+      lucide.createIcons();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlideView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlideView();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlideView();
+      }
+    }
+
+    function toggleSpeakerNotes() {
+      const drawer = document.getElementById('speakerNotesDrawer');
+      const btn = document.getElementById('speakerNotesBtn');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        btn.classList.add('bg-amber-500/20', 'border-amber-500/40', 'text-amber-300');
+      } else {
+        btn.classList.remove('bg-amber-500/20', 'border-amber-500/40', 'text-amber-300');
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('presentationTimer').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    window.onload = initPresentation;
+  </script>
+</body>
+</html>

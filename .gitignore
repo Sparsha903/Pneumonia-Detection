@@ -1,0 +1,49 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment variables & secrets (CRITICAL)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Heavy binary models (keep track via Git LFS if needed)
+*.keras
+*.h5
+
+# Generated clinical assets & uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/heatmaps/*
+!backend/heatmaps/.gitkeep
+backend/reports/*
+!backend/reports/.gitkeep
+uploads/*
+!uploads/.gitkeep
+heatmaps/*
+!heatmaps/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.tools/
